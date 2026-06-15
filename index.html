@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Harmonic Map</title>
+
+<meta name="description" content="Interactive Harmonic Map for exploring chord relationships within any key.">
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Main CSS -->
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+<header class="site-header">
+    <h1>Harmonic Map</h1>
+
+    <div class="key-selector">
+        <label for="key-select">Key</label>
+
+        <select id="key-select">
+            <option value="C">C Major</option>
+            <option value="G">G Major</option>
+            <option value="D">D Major</option>
+            <option value="A">A Major</option>
+            <option value="E">E Major</option>
+            <option value="B">B Major</option>
+            <option value="F#">F# Major</option>
+            <option value="Db">Db Major</option>
+            <option value="Ab">Ab Major</option>
+            <option value="Eb">Eb Major</option>
+            <option value="Bb">Bb Major</option>
+            <option value="F">F Major</option>
+        </select>
+    </div>
+</header>
+
+<main>
+
+    <section class="harmonic-map">
+
+        <div class="key-centre">
+            C Major
+        </div>
+
+        <div class="strand diatonic">
+            <h2>Diatonic</h2>
+            <div class="strand-content"></div>
+        </div>
+
+        <div class="strand secondary">
+            <h2>Secondary Dominants</h2>
+            <div class="strand-content"></div>
+        </div>
+
+        <div class="strand modal">
+            <h2>Modal Interchange</h2>
+            <div class="strand-content"></div>
+        </div>
+
+        <div class="strand iiv">
+            <h2>ii-Vs</h2>
+            <div class="strand-content"></div>
+        </div>
+
+        <div class="strand tritone">
+            <h2>Tritone Subs</h2>
+            <div class="strand-content"></div>
+        </div>
+
+        <div class="strand diminished">
+            <h2>Diminished</h2>
+            <div class="strand-content"></div>
+        </div>
+
+        <div class="strand dominant-alt">
+            <h2>V Alternatives</h2>
+            <div class="strand-content"></div>
+        </div>
+
+    </section>
+
+</main>
+
+  <!-- Theory Data -->
+    <script src="data.js"></script>
+
+    <!-- Music Theory Engine -->
+    <script src="musicTheory.js"></script>
+
+    <!-- Main Application -->
+    <script src="app.js"></script>
+
+</body>
+
+</html>

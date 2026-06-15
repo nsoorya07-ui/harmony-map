@@ -1,0 +1,276 @@
+:root{
+--bg:#0d0d0d;
+--panel:#161616;
+--gold:#f7d774;
+--gold-soft:rgba(247,215,116,0.25);
+--text:#ffffff;
+--muted:#9a9a9a;
+
+
+--centre-size:220px;
+
+
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'Inter',sans-serif;
+min-height:100vh;
+}
+
+/* =================================
+HEADER
+================================= */
+
+.site-header{
+padding:24px 40px;
+border-bottom:1px solid rgba(255,255,255,0.08);
+
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+
+}
+
+.site-header h1{
+font-size:1.8rem;
+color:var(--gold);
+font-weight:700;
+}
+
+.key-selector{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.key-selector label{
+color:var(--muted);
+font-size:.9rem;
+}
+
+.key-selector select{
+background:var(--panel);
+color:white;
+border:1px solid rgba(255,255,255,.1);
+border-radius:8px;
+padding:10px 14px;
+font-size:.95rem;
+cursor:pointer;
+}
+
+/* =================================
+MAIN
+================================= */
+
+main{
+padding:40px;
+}
+
+.harmonic-map{
+position:relative;
+
+
+width:1100px;
+height:1100px;
+
+margin:0 auto;
+
+
+}
+
+/* =================================
+CENTER
+================================= */
+
+.key-centre{
+position:absolute;
+
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+width:var(--centre-size);
+height:var(--centre-size);
+
+border:4px solid var(--gold);
+border-radius:50%;
+
+background:var(--panel);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+font-size:1.8rem;
+font-weight:700;
+
+color:var(--gold);
+
+z-index:10;
+
+
+}
+
+/* =================================
+STRANDS
+================================= */
+
+.strand{
+position:absolute;
+width:260px;
+}
+
+.strand h2{
+color:var(--gold);
+margin-bottom:14px;
+
+
+font-size:1rem;
+text-transform:uppercase;
+letter-spacing:1px;
+
+
+}
+
+.strand-content{
+background:rgba(255,255,255,.03);
+
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:12px;
+
+padding:16px;
+min-height:120px;
+
+backdrop-filter:blur(8px);
+
+
+}
+
+/* =================================
+POSITIONS
+================================= */
+
+.diatonic{
+top:0;
+left:50%;
+transform:translateX(-50%);
+text-align:center;
+}
+
+.secondary{
+top:160px;
+right:0;
+}
+
+.modal{
+bottom:160px;
+right:0;
+}
+
+.iiv{
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+text-align:center;
+}
+
+.tritone{
+bottom:160px;
+left:0;
+}
+
+.diminished{
+top:160px;
+left:0;
+}
+
+.dominant-alt{
+top:50%;
+right:-40px;
+transform:translateY(-50%);
+}
+
+/* =================================
+CONNECTOR LINES
+================================= */
+
+.harmonic-map::before,
+.harmonic-map::after{
+content:"";
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+border-radius:50%;
+}
+
+.harmonic-map::before{
+width:650px;
+height:650px;
+border:1px dashed var(--gold-soft);
+}
+
+.harmonic-map::after{
+width:850px;
+height:850px;
+border:1px dashed rgba(255,255,255,.08);
+}
+
+/* =================================
+RESPONSIVE
+================================= */
+
+@media (max-width:1200px){
+
+
+.harmonic-map{
+    transform:scale(.8);
+    transform-origin:top center;
+}
+
+
+}
+
+@media (max-width:900px){
+.harmonic-map{
+    width:100%;
+    height:auto;
+
+    display:grid;
+    gap:24px;
+}
+
+.key-centre,
+.strand{
+    position:static;
+    transform:none;
+    width:100%;
+}
+
+.key-centre{
+    margin:0 auto;
+}
+
+.harmonic-map::before,
+.harmonic-map::after{
+    display:none;
+}
+
+
+}
